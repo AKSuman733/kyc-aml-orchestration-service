@@ -1,0 +1,103 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/*
+ Day-1 Models
+*/
+
+model Customer {
+
+  id              String   @id @default(uuid())
+
+  firstName       String
+
+  lastName        String
+
+  email           String   @unique
+
+  phone           String
+
+  aadhaarNumber   String?  @unique
+
+  panNumber       String?  @unique
+
+  kycStatus       String
+
+  riskScore       Int
+
+  createdAt       DateTime @default(now())
+
+  updatedAt       DateTime @updatedAt
+
+  verificationRequests VerificationRequest[]
+
+  documents       Document[]
+
+  auditEvents     AuditEvent[]
+}
+
+model VerificationRequest {
+
+  id          String @id @default(uuid())
+
+  tier        String
+
+  status      String
+
+  workflowRef String
+
+  customerId  String
+
+  customer Customer @relation(fields: [customerId], references: [id])
+
+  createdAt DateTime @default(now())
+
+}
+
+model Document {
+
+  id String @id @default(uuid())
+
+  type String
+
+  encryptedPath String
+
+  encryptedDek String
+
+  iv String
+
+  authTag String
+
+  customerId String
+
+  customer Customer @relation(fields: [customerId], references: [id])
+
+  createdAt DateTime @default(now())
+
+}
+
+model AuditEvent {
+
+  id String @id @default(uuid())
+
+  eventType String
+
+  payload Json
+
+  previousHash String?
+
+  currentHash String
+
+  customerId String
+
+  customer Customer @relation(fields: [customerId], references: [id])
+
+  createdAt DateTime @default(now())
+
+}
+

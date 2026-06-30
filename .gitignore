@@ -1,0 +1,14 @@
+node_modules
+
+dist
+
+.env
+
+coverage
+
+*.log
+
+.vscode
+
+.idea
+/src/generated/prisma

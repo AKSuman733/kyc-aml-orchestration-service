@@ -1,0 +1,6 @@
+export enum KycStatus {
+  PENDING = "PENDING",
+  IN_PROGRESS = "IN_PROGRESS",
+  VERIFIED = "VERIFIED",
+  REJECTED = "REJECTED",
+}
