@@ -1,0 +1,47 @@
+vendors:
+
+  digilocker:
+
+    enabled: true
+
+    baseUrl: "https://mock.digilocker.gov.in"
+
+    timeout: 10000
+
+    retryAttempts: 3
+
+    clientId: "demo-client"
+
+    clientSecret: "demo-secret"
+
+  ckyc:
+
+    enabled: true
+
+    baseUrl: "https://mock.ckyc.in"
+
+    timeout: 12000
+
+    retryAttempts: 2
+
+  aml:
+
+    enabled: true
+
+    baseUrl: "https://mock.aml.com"
+
+    timeout: 15000
+
+    retryAttempts: 4
+
+    apiKey: "aml-api-key"
+
+  video:
+
+    enabled: true
+
+    baseUrl: "https://mock.video.com"
+
+    timeout: 10000
+
+    retryAttempts: 3
