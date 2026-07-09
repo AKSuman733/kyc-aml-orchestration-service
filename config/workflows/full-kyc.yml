@@ -1,0 +1,39 @@
+workflow:
+
+  tier: FULL
+
+  timeout: 72h
+
+  requiredDocuments:
+
+    - AADHAAR
+
+    - PAN
+
+    - ADDRESS_PROOF
+
+  steps:
+
+    - id: DIGILOCKER
+
+      vendor: DIGILOCKER
+
+      timeout: 30s
+
+    - id: CKYC
+
+      vendor: CKYC
+
+      timeout: 60s
+
+      dependsOn:
+
+        - DIGILOCKER
+
+    - id: AML
+
+      vendor: AML
+
+      timeout: 20s
+
+      parallelGroup: screening

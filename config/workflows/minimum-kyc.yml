@@ -1,0 +1,35 @@
+workflow:
+
+  tier: MINIMUM
+
+  timeout: 48h
+
+  requiredDocuments:
+
+    - AADHAAR
+
+  steps:
+
+    - id: FETCH_DOCUMENT
+
+      vendor: DIGILOCKER
+
+      timeout: 30s
+
+      retry:
+
+        attempts: 3
+
+        delay: 5s
+
+    - id: VERIFY_DOCUMENT
+
+      vendor: DIGILOCKER
+
+      timeout: 20s
+
+      retry:
+
+        attempts: 2
+
+        delay: 3s

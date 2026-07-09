@@ -1,0 +1,37 @@
+workflow:
+
+  tier: EDD
+
+  timeout: 96h
+
+  requiredDocuments:
+
+    - AADHAAR
+
+    - PAN
+
+    - ADDRESS_PROOF
+
+    - INCOME_PROOF
+
+  steps:
+
+    - id: DIGILOCKER
+
+      vendor: DIGILOCKER
+
+    - id: CKYC
+
+      vendor: CKYC
+
+    - id: VIDEO
+
+      vendor: VIDEO
+
+      guard: riskScore >= 60
+
+    - id: AML
+
+      vendor: AML
+
+      parallelGroup: compliance

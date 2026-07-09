@@ -101,3 +101,24 @@ model AuditEvent {
 
 }
 
+model WorkflowTimer {
+
+  id String @id @default(uuid())
+
+  workflowId String
+
+  timerType String
+
+  executeAt DateTime
+
+  status String
+
+  payload Json
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+}
+
+

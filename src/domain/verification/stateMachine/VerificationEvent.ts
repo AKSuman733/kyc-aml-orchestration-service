@@ -1,0 +1,22 @@
+export enum VerificationEvent {
+
+  START,
+
+  DOCUMENT_UPLOADED,
+
+  DOCUMENT_VERIFIED,
+
+  VIDEO_COMPLETED,
+
+  AML_COMPLETED,
+
+  APPROVE,
+
+  REJECT,
+
+  EXPIRE,
+
+  CANCEL
+
+}
+
