@@ -7,118 +7,134 @@ datasource db {
 }
 
 /*
- Day-1 Models
+ Day-4 Models (per spec)
 */
 
 model Customer {
 
-  id              String   @id @default(uuid())
+  id          String   @id @default(uuid())
 
-  firstName       String
+  firstName   String
 
-  lastName        String
+  lastName    String
 
-  email           String   @unique
+  email       String   @unique
 
-  phone           String
+  phone       String
 
-  aadhaarNumber   String?  @unique
+  createdAt   DateTime @default(now())
 
-  panNumber       String?  @unique
+  updatedAt   DateTime @updatedAt
 
-  kycStatus       String
+  documents   Document[]
 
-  riskScore       Int
+  workflows   Workflow[]
 
-  createdAt       DateTime @default(now())
+  @@index([email])
 
-  updatedAt       DateTime @updatedAt
-
-  verificationRequests VerificationRequest[]
-
-  documents       Document[]
-
-  auditEvents     AuditEvent[]
-}
-
-model VerificationRequest {
-
-  id          String @id @default(uuid())
-
-  tier        String
-
-  status      String
-
-  workflowRef String
-
-  customerId  String
-
-  customer Customer @relation(fields: [customerId], references: [id])
-
-  createdAt DateTime @default(now())
+  @@index([phone])
 
 }
 
 model Document {
 
-  id String @id @default(uuid())
+  id              String   @id @default(uuid())
 
-  type String
+  customerId      String
 
-  encryptedPath String
+  customer        Customer @relation(fields: [customerId], references: [id])
 
-  encryptedDek String
+  documentType    String
 
-  iv String
+  ciphertext      Bytes
 
-  authTag String
+  iv              Bytes
 
-  customerId String
+  authTag         Bytes
 
-  customer Customer @relation(fields: [customerId], references: [id])
+  wrappedDek      Bytes
 
-  createdAt DateTime @default(now())
+  active          Boolean  @default(true)
+
+  createdAt       DateTime @default(now())
+
+  updatedAt       DateTime @updatedAt
+
+  @@index([customerId])
+
+  @@index([documentType])
 
 }
 
-model AuditEvent {
+model Workflow {
 
-  id String @id @default(uuid())
+  id            String   @id @default(uuid())
 
-  eventType String
+  customerId    String
 
-  payload Json
+  customer      Customer @relation(fields: [customerId], references: [id])
 
-  previousHash String?
+  tier          String
 
-  currentHash String
+  state         String
 
-  customerId String
+  createdAt     DateTime @default(now())
 
-  customer Customer @relation(fields: [customerId], references: [id])
+  updatedAt     DateTime @updatedAt
 
-  createdAt DateTime @default(now())
+  @@index([customerId])
+
+  @@index([state])
 
 }
 
 model WorkflowTimer {
 
-  id String @id @default(uuid())
+  id           String   @id @default(uuid())
 
-  workflowId String
+  workflowId   String
 
-  timerType String
+  timerType    String
 
-  executeAt DateTime
+  executeAt    DateTime
 
-  status String
+  status       String
 
-  payload Json
+  payload      Json
 
-  createdAt DateTime @default(now())
+  createdAt    DateTime @default(now())
 
-  updatedAt DateTime @updatedAt
+  updatedAt    DateTime @updatedAt
+
+  @@index([workflowId])
+
+  @@index([executeAt])
 
 }
+
+model AuditEvent {
+
+  id               String   @id @default(uuid())
+
+  customerId       String
+
+  eventType        String
+
+  actorId          String
+
+  payload          Json
+
+  previousHash     String?
+
+  currentHash      String
+
+  createdAt        DateTime @default(now())
+
+  @@index([customerId])
+
+  @@index([createdAt])
+
+}
+
 
 

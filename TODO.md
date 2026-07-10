@@ -1,13 +1,10 @@
-# TODO - Workflow Timers (Steps 7.1 - 7.11)
+# TODO
 
-- [ ] Inspect `TransitionRules` to map each timer type to a valid `(state,event)` transition
-- [ ] Update `prisma/schema.prisma` with `WorkflowTimer` model (STEP 7.1)
-- [ ] Create timer module files under `src/application/timers/` (STEP 7.2 - 7.5)
-- [ ] Implement `TimerService` and `TimerWorker` (STEP 7.6 - 7.7)
-- [ ] Wire polling worker startup in `src/server.ts` or `src/app.ts` (STEP 7.8)
-- [ ] Integrate timer scheduling into workflow start in `src/application/workflow/WorkflowEngine.ts` (STEP 7.10)
-- [ ] Connect timer execution to state machine transitions (STEP 7.9)
-- [ ] Add Jest unit tests under `tests/unit/timers/TimerService.test.ts` (STEP 7.11)
-- [ ] Run `npx prisma migrate dev --name add_workflow_timer`
-- [ ] Run unit tests `npm test`
-
+- [x] Step 4.1: Prisma AuditEvent model already includes `previousHash` and `currentHash` (schema aligned).
+- [ ] Step 4.2: Create folder `src/domain/audit/` with `HashChainService.ts`, `HashGenerator.ts`, `HashVerifier.ts`, `AuditChainException.ts`.
+- [ ] Step 4.3: Implement `HashGenerator` exactly matching formula from spec (sha256 of concatenated fields).
+- [ ] Step 4.4: Implement `HashChainService` createHash(event, previousHash).
+- [ ] Step 4.5: Update audit persistence flow: use `repository.lastHash(customerId)`, set `event.previousHash/currentHash`, then `repository.save(event)`.
+- [ ] Step 4.6: Implement `HashVerifier.verify(events)` chaining previous hashes starting from "".
+- [ ] Step 4.7: Add repository method `verifyChain(customerId)` that loads events and returns verifier.verify(events).
+- [ ] Step 4.8: Add `AuditChainException` and throw `
