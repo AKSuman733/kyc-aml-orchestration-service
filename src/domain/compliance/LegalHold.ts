@@ -1,0 +1,7 @@
+export enum LegalHold {
+  NONE = "NONE",
+  PMLA = "PMLA",
+  ACTIVE_LOAN = "ACTIVE_LOAN",
+  INVESTIGATION = "INVESTIGATION",
+}
+
