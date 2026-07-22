@@ -34,4 +34,3 @@ describe("DataComplianceController", () => {
     expect(next).not.toHaveBeenCalled();
   });
 });
-

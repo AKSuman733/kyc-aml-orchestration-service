@@ -23,23 +23,29 @@ describe("CircuitBreaker", () => {
   test("Open: should transition to OPEN after failures reaching threshold", async () => {
     const cb = new CircuitBreaker(options);
 
-    await expect(cb.execute(async () => {
-      throw new Error("fail1");
-    })).rejects.toThrow("fail1");
+    await expect(
+      cb.execute(async () => {
+        throw new Error("fail1");
+      }),
+    ).rejects.toThrow("fail1");
 
-    await expect(cb.execute(async () => {
-      throw new Error("fail2");
-    })).rejects.toThrow("fail2");
+    await expect(
+      cb.execute(async () => {
+        throw new Error("fail2");
+      }),
+    ).rejects.toThrow("fail2");
 
-    await expect(cb.execute(async () => {
-      throw new Error("fail3");
-    })).rejects.toThrow("fail3");
+    await expect(
+      cb.execute(async () => {
+        throw new Error("fail3");
+      }),
+    ).rejects.toThrow("fail3");
 
     expect(cb.getState()).toBe(CircuitState.OPEN);
 
-    await expect(cb.execute(async () => "should-not-run")).rejects.toBeInstanceOf(
-      CircuitBreakerException,
-    );
+    await expect(
+      cb.execute(async () => "should-not-run"),
+    ).rejects.toBeInstanceOf(CircuitBreakerException);
   });
 
   test("Half Open: after recovery timeout, should allow attempts and transition back on successes", async () => {
@@ -48,15 +54,21 @@ describe("CircuitBreaker", () => {
     const cb = new CircuitBreaker(options);
 
     // Trip to OPEN
-    await expect(cb.execute(async () => {
-      throw new Error("fail1");
-    })).rejects.toThrow();
-    await expect(cb.execute(async () => {
-      throw new Error("fail2");
-    })).rejects.toThrow();
-    await expect(cb.execute(async () => {
-      throw new Error("fail3");
-    })).rejects.toThrow();
+    await expect(
+      cb.execute(async () => {
+        throw new Error("fail1");
+      }),
+    ).rejects.toThrow();
+    await expect(
+      cb.execute(async () => {
+        throw new Error("fail2");
+      }),
+    ).rejects.toThrow();
+    await expect(
+      cb.execute(async () => {
+        throw new Error("fail3");
+      }),
+    ).rejects.toThrow();
 
     expect(cb.getState()).toBe(CircuitState.OPEN);
 
@@ -64,11 +76,15 @@ describe("CircuitBreaker", () => {
     jest.advanceTimersByTime(options.recoveryTimeout);
 
     // First half-open success
-    await expect(cb.execute(async () => "half-ok-1")).resolves.toBe("half-ok-1");
+    await expect(cb.execute(async () => "half-ok-1")).resolves.toBe(
+      "half-ok-1",
+    );
     expect(cb.getState()).toBe(CircuitState.HALF_OPEN);
 
     // Second half-open success should reset to CLOSED
-    await expect(cb.execute(async () => "half-ok-2")).resolves.toBe("half-ok-2");
+    await expect(cb.execute(async () => "half-ok-2")).resolves.toBe(
+      "half-ok-2",
+    );
     expect(cb.getState()).toBe(CircuitState.CLOSED);
 
     jest.useRealTimers();
@@ -77,9 +93,11 @@ describe("CircuitBreaker", () => {
   test("Reset: should clear failure count when CLOSED executes successfully", async () => {
     const cb = new CircuitBreaker(options);
 
-    await expect(cb.execute(async () => {
-      throw new Error("fail1");
-    })).rejects.toThrow();
+    await expect(
+      cb.execute(async () => {
+        throw new Error("fail1");
+      }),
+    ).rejects.toThrow();
 
     expect(cb.getState()).toBe(CircuitState.CLOSED);
 
@@ -93,21 +111,27 @@ describe("CircuitBreaker", () => {
   test("Threshold: should open only after reaching failureThreshold", async () => {
     const cb = new CircuitBreaker(options);
 
-    await expect(cb.execute(async () => {
-      throw new Error("fail1");
-    })).rejects.toThrow();
+    await expect(
+      cb.execute(async () => {
+        throw new Error("fail1");
+      }),
+    ).rejects.toThrow();
 
     expect(cb.getState()).toBe(CircuitState.CLOSED);
 
-    await expect(cb.execute(async () => {
-      throw new Error("fail2");
-    })).rejects.toThrow();
+    await expect(
+      cb.execute(async () => {
+        throw new Error("fail2");
+      }),
+    ).rejects.toThrow();
 
     expect(cb.getState()).toBe(CircuitState.CLOSED);
 
-    await expect(cb.execute(async () => {
-      throw new Error("fail3");
-    })).rejects.toThrow();
+    await expect(
+      cb.execute(async () => {
+        throw new Error("fail3");
+      }),
+    ).rejects.toThrow();
 
     expect(cb.getState()).toBe(CircuitState.OPEN);
   });
@@ -118,15 +142,21 @@ describe("CircuitBreaker", () => {
     const cb = new CircuitBreaker(options);
 
     // Trip to OPEN
-    await expect(cb.execute(async () => {
-      throw new Error("fail1");
-    })).rejects.toThrow();
-    await expect(cb.execute(async () => {
-      throw new Error("fail2");
-    })).rejects.toThrow();
-    await expect(cb.execute(async () => {
-      throw new Error("fail3");
-    })).rejects.toThrow();
+    await expect(
+      cb.execute(async () => {
+        throw new Error("fail1");
+      }),
+    ).rejects.toThrow();
+    await expect(
+      cb.execute(async () => {
+        throw new Error("fail2");
+      }),
+    ).rejects.toThrow();
+    await expect(
+      cb.execute(async () => {
+        throw new Error("fail3");
+      }),
+    ).rejects.toThrow();
 
     expect(cb.getState()).toBe(CircuitState.OPEN);
 
@@ -147,23 +177,31 @@ describe("CircuitBreaker", () => {
     const cb = new CircuitBreaker(options);
 
     // Trip to OPEN
-    await expect(cb.execute(async () => {
-      throw new Error("fail1");
-    })).rejects.toThrow();
-    await expect(cb.execute(async () => {
-      throw new Error("fail2");
-    })).rejects.toThrow();
-    await expect(cb.execute(async () => {
-      throw new Error("fail3");
-    })).rejects.toThrow();
+    await expect(
+      cb.execute(async () => {
+        throw new Error("fail1");
+      }),
+    ).rejects.toThrow();
+    await expect(
+      cb.execute(async () => {
+        throw new Error("fail2");
+      }),
+    ).rejects.toThrow();
+    await expect(
+      cb.execute(async () => {
+        throw new Error("fail3");
+      }),
+    ).rejects.toThrow();
 
     jest.advanceTimersByTime(options.recoveryTimeout);
     expect(cb.getState()).toBe(CircuitState.HALF_OPEN);
 
     // Failure in HALF_OPEN should increment failureCount and likely OPEN again.
-    await expect(cb.execute(async () => {
-      throw new Error("half-fail");
-    })).rejects.toThrow("half-fail");
+    await expect(
+      cb.execute(async () => {
+        throw new Error("half-fail");
+      }),
+    ).rejects.toThrow("half-fail");
 
     expect(cb.getState()).toBe(CircuitState.OPEN);
 
@@ -173,29 +211,36 @@ describe("CircuitBreaker", () => {
   test("Failure Count: success while CLOSED should reset the failure count (reaching threshold again)", async () => {
     const cb = new CircuitBreaker(options);
 
-    await expect(cb.execute(async () => {
-      throw new Error("fail1");
-    })).rejects.toThrow();
+    await expect(
+      cb.execute(async () => {
+        throw new Error("fail1");
+      }),
+    ).rejects.toThrow();
 
     // reset by success
     await expect(cb.execute(async () => "ok")).resolves.toBe("ok");
 
     // two more failures should not yet open (need 3)
-    await expect(cb.execute(async () => {
-      throw new Error("fail2");
-    })).rejects.toThrow();
-    await expect(cb.execute(async () => {
-      throw new Error("fail3");
-    })).rejects.toThrow();
+    await expect(
+      cb.execute(async () => {
+        throw new Error("fail2");
+      }),
+    ).rejects.toThrow();
+    await expect(
+      cb.execute(async () => {
+        throw new Error("fail3");
+      }),
+    ).rejects.toThrow();
 
     expect(cb.getState()).toBe(CircuitState.CLOSED);
 
     // third failure reaches threshold
-    await expect(cb.execute(async () => {
-      throw new Error("fail4");
-    })).rejects.toThrow();
+    await expect(
+      cb.execute(async () => {
+        throw new Error("fail4");
+      }),
+    ).rejects.toThrow();
 
     expect(cb.getState()).toBe(CircuitState.OPEN);
   });
 });
-

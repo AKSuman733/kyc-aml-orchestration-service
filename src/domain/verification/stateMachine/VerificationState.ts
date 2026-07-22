@@ -1,5 +1,4 @@
 export enum VerificationState {
-
   CREATED = "CREATED",
 
   DOCUMENTS_PENDING = "DOCUMENTS_PENDING",
@@ -18,7 +17,5 @@ export enum VerificationState {
 
   EXPIRED = "EXPIRED",
 
-  CANCELLED = "CANCELLED"
-
+  CANCELLED = "CANCELLED",
 }
-

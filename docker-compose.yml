@@ -1,6 +1,4 @@
-
 services:
-
   postgres:
     image: postgres:16
     container_name: kyc-postgres
@@ -28,5 +26,4 @@ services:
       - "6379:6379"
 
 volumes:
-
   postgres_data:

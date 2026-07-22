@@ -48,7 +48,13 @@ describe("HashVerifier", () => {
 
   test("Inserted Event breaks verification", () => {
     const events = buildChainEvents();
-    const fakeEvent = new AuditEvent("cust", "LOGIN", { x: 1 }, null, new Date("2024-01-01T12:00:00.000Z"));
+    const fakeEvent = new AuditEvent(
+      "cust",
+      "LOGIN",
+      { x: 1 },
+      null,
+      new Date("2024-01-01T12:00:00.000Z"),
+    );
     (fakeEvent as any).previousHash = "";
     (fakeEvent as any).currentHash = "fake";
 
@@ -66,11 +72,9 @@ describe("HashVerifier", () => {
     expect(verifier.verify(events)).toBe(true);
   });
 
-
   test("Wrong timestamp breaks verification", () => {
     const events = buildChainEvents();
     (events[0] as any).createdAt = new Date("2024-05-05T00:00:00.000Z");
     expect(verifier.verify(events)).toBe(false);
   });
 });
-

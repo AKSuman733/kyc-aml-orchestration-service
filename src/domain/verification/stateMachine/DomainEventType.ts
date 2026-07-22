@@ -5,4 +5,3 @@ export enum DomainEventType {
   VerificationRejected = "VerificationRejected",
   WorkflowExpired = "WorkflowExpired",
 }
-

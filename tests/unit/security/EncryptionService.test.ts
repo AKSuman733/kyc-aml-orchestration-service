@@ -6,11 +6,7 @@ describe("Encryption Service", () => {
   let encryption: EncryptionService;
 
   beforeEach(() => {
-    encryption = new EncryptionService(
-      new LocalKms(
-        new KeyStore()
-      )
-    );
+    encryption = new EncryptionService(new LocalKms(new KeyStore()));
   });
 
   test("Encrypt Decrypt (Round Trip)", () => {
@@ -22,7 +18,7 @@ describe("Encryption Service", () => {
       encrypted.ciphertext,
       dek,
       encrypted.iv,
-      encrypted.authTag
+      encrypted.authTag,
     );
 
     expect(decrypted.toString()).toBe("Secret Document");
@@ -40,8 +36,8 @@ describe("Encryption Service", () => {
         encrypted.ciphertext,
         dek,
         encrypted.iv,
-        encrypted.authTag
-      )
+        encrypted.authTag,
+      ),
     ).toThrow();
   });
 
@@ -56,8 +52,8 @@ describe("Encryption Service", () => {
         encrypted.ciphertext,
         dek,
         encrypted.iv,
-        encrypted.authTag
-      )
+        encrypted.authTag,
+      ),
     ).toThrow();
   });
 
@@ -73,4 +69,3 @@ describe("Encryption Service", () => {
     expect(unwrappedV2.equals(dek)).toBe(true);
   });
 });
-

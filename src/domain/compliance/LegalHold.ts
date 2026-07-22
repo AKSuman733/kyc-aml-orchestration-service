@@ -4,4 +4,3 @@ export enum LegalHold {
   ACTIVE_LOAN = "ACTIVE_LOAN",
   INVESTIGATION = "INVESTIGATION",
 }
-

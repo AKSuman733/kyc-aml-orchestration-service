@@ -4,4 +4,3 @@ export class TransactionManager {
     return callback();
   }
 }
-

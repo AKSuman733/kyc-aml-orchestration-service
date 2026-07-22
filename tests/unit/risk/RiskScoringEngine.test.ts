@@ -11,7 +11,7 @@ describe("RiskScoringEngine", () => {
         jurisdictionRisk: 10,
         pepStatus: 0,
         amlResults: 10,
-      }).level
+      }).level,
     ).toBe("LOW");
   });
 
@@ -25,7 +25,7 @@ describe("RiskScoringEngine", () => {
         jurisdictionRisk: 50,
         pepStatus: 0,
         amlResults: 50,
-      }).level
+      }).level,
     ).toBe("MEDIUM");
   });
 
@@ -39,8 +39,7 @@ describe("RiskScoringEngine", () => {
         jurisdictionRisk: 100,
         pepStatus: 100,
         amlResults: 100,
-      }).level
+      }).level,
     ).toBe("HIGH");
   });
 });
-

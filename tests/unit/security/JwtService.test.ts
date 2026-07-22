@@ -64,4 +64,3 @@ describe("JwtService", () => {
     expect(() => service.verify(token)).toThrow(/TokenExpiredError/);
   });
 });
-

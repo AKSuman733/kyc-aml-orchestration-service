@@ -6,4 +6,3 @@ export const HOLD_PRIORITY: Record<LegalHold, number> = {
   [LegalHold.ACTIVE_LOAN]: 3,
   [LegalHold.NONE]: 4,
 };
-

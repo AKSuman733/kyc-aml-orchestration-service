@@ -22,4 +22,3 @@ describe("Scenario 3 - EDD", () => {
     expect(result.body?.success).toBe(true);
   });
 });
-

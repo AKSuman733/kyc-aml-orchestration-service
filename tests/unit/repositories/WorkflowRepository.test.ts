@@ -18,7 +18,9 @@ describe("WorkflowRepository", () => {
     const mockResult = { id: "w1" };
     (prisma as any).workflow.create.mockResolvedValue(mockResult);
 
-    await expect(repo.save({ customerId: "c1", tier: "MIN", state: "START" } as any)).resolves.toBe(mockResult);
+    await expect(
+      repo.save({ customerId: "c1", tier: "MIN", state: "START" } as any),
+    ).resolves.toBe(mockResult);
     expect((prisma as any).workflow.create).toHaveBeenCalled();
   });
 
@@ -30,4 +32,3 @@ describe("WorkflowRepository", () => {
     expect((prisma as any).workflow.update).toHaveBeenCalled();
   });
 });
-

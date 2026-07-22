@@ -3,4 +3,3 @@ export const mockAmlScreeningResult = {
   matched: true,
   confidence: 92,
 };
-

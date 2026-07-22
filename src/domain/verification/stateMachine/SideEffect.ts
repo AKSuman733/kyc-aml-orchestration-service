@@ -5,4 +5,3 @@ export enum SideEffect {
   CACHE = "CACHE",
   AUDIT = "AUDIT",
 }
-

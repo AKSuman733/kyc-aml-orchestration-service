@@ -3,72 +3,41 @@ import crypto from "crypto";
 import { KeyStore } from "./KeyStore";
 
 export class LocalKms {
+  constructor(private readonly keyStore: KeyStore) {}
 
-    constructor(
+  wrapDek(
+    dek: Buffer,
 
-        private readonly keyStore: KeyStore
+    kekVersion: number,
+  ): Buffer {
+    const kek = this.keyStore.getKey(kekVersion);
 
-    ) {}
+    const cipher = crypto.createCipheriv(
+      "aes-256-ecb",
 
-    wrapDek(
+      kek,
 
-        dek: Buffer,
+      null,
+    );
 
-        kekVersion: number
+    return Buffer.concat([cipher.update(dek), cipher.final()]);
+  }
 
-    ): Buffer {
+  unwrapDek(
+    encryptedDek: Buffer,
 
-        const kek = this.keyStore.getKey(kekVersion);
+    kekVersion: number,
+  ): Buffer {
+    const kek = this.keyStore.getKey(kekVersion);
 
-        const cipher = crypto.createCipheriv(
+    const decipher = crypto.createDecipheriv(
+      "aes-256-ecb",
 
-            "aes-256-ecb",
+      kek,
 
-            kek,
+      null,
+    );
 
-            null
-
-        );
-
-        return Buffer.concat([
-
-            cipher.update(dek),
-
-            cipher.final()
-
-        ]);
-
-    }
-
-    unwrapDek(
-
-        encryptedDek: Buffer,
-
-        kekVersion: number
-
-    ): Buffer {
-
-        const kek = this.keyStore.getKey(kekVersion);
-
-        const decipher = crypto.createDecipheriv(
-
-            "aes-256-ecb",
-
-            kek,
-
-            null
-
-        );
-
-        return Buffer.concat([
-
-            decipher.update(encryptedDek),
-
-            decipher.final()
-
-        ]);
-
-    }
-
+    return Buffer.concat([decipher.update(encryptedDek), decipher.final()]);
+  }
 }
-

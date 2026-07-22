@@ -18,7 +18,6 @@ export class VendorAdapterFactory {
   constructor() {
     this.config = ConfigurationLoader.load("config/vendors/vendors.yml");
   }
- 
 
   create(type: VendorType) {
     switch (type) {

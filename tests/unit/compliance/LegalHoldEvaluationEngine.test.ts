@@ -30,4 +30,3 @@ describe("LegalHoldEvaluationEngine", () => {
     expect(decision.hold).toBe(LegalHold.INVESTIGATION);
   });
 });
-

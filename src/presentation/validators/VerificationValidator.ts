@@ -5,4 +5,3 @@ export const VerificationSchema = z.object({
   tier: z.string(),
   productType: z.string(),
 });
-

@@ -2,4 +2,3 @@
 export const mockCkycPayload = {
   kycRef: "CKYC-1",
 };
-

@@ -62,7 +62,4 @@ export class AuditEventRepository {
       throw new AuditChainException("Audit Chain Compromised");
     }
   }
-
 }
-
-

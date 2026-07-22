@@ -1,0 +1,268 @@
+openapi: 3.1.0
+
+info:
+  title: Enterprise KYC Verification API
+  version: 1.0.0
+  description: |
+    Enterprise KYC Verification Platform API.
+
+    Features:
+      - Multi-tier KYC
+      - Digilocker
+      - CKYC
+      - Video KYC
+      - AML Screening
+      - Risk Scoring
+      - Document Encryption
+      - Data Compliance
+
+servers:
+  - url: http://localhost:3000/api/v1
+    description: Local Development
+
+  - url: https://api.example.com/api/v1
+    description: Production
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    CreateVerificationRequest:
+      type: object
+      required:
+        - customerId
+        - tier
+      properties:
+        customerId:
+          type: string
+        tier:
+          type: string
+          enum:
+            - MINIMUM
+            - FULL
+            - EDD
+
+    VerificationResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        correlationId:
+          type: string
+        data:
+          $ref: "#/components/schemas/Verification"
+
+    Verification:
+      type: object
+      properties:
+        id:
+          type: string
+        customerId:
+          type: string
+        tier:
+          type: string
+        state:
+          type: string
+
+    AmlRequest:
+      type: object
+      properties:
+        customerId:
+          type: string
+
+    RiskRequest:
+      type: object
+      properties:
+        workflowId:
+          type: string
+        factors:
+          type: object
+
+    ErasureRequest:
+      type: object
+      properties:
+        customerId:
+          type: string
+        requestedBy:
+          type: string
+
+  responses:
+    Unauthorized:
+      description: Unauthorized
+
+    Forbidden:
+      description: Forbidden
+
+    ValidationError:
+      description: Validation Error
+
+    InternalError:
+      description: Internal Server Error
+
+  parameters:
+    CorrelationIdHeader:
+      name: X-Correlation-Id
+      in: header
+      required: true
+      schema:
+        type: string
+
+security:
+  - BearerAuth: []
+
+paths:
+  /verifications:
+    post:
+      summary: Create Verification
+      operationId: createVerification
+      tags:
+        - Verification
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateVerificationRequest"
+      responses:
+        "201":
+          description: Verification Created
+          headers:
+            X-Correlation-Id:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VerificationResponse"
+
+  /verifications/{id}:
+    get:
+      summary: Get Verification
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Verification Details
+          headers:
+            X-Correlation-Id:
+              schema:
+                type: string
+
+  /documents:
+    post:
+      summary: Upload Document
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                verificationId:
+                  type: string
+                documentType:
+                  type: string
+      responses:
+        "201":
+          description: Document Uploaded
+          headers:
+            X-Correlation-Id:
+              schema:
+                type: string
+
+  /documents/{id}:
+    get:
+      summary: Download Document
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Document Downloaded
+          headers:
+            X-Correlation-Id:
+              schema:
+                type: string
+
+  /aml/screen:
+    post:
+      summary: AML Screening
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AmlRequest"
+      responses:
+        "200":
+          description: AML Screening Result
+          headers:
+            X-Correlation-Id:
+              schema:
+                type: string
+
+  /risk/recalculate:
+    post:
+      summary: Recalculate Risk
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RiskRequest"
+      responses:
+        "200":
+          description: Risk Recalculation Result
+          headers:
+            X-Correlation-Id:
+              schema:
+                type: string
+
+  /compliance/erase:
+    post:
+      summary: Request Data Erasure
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ErasureRequest"
+      responses:
+        "200":
+          description: Erasure Request Accepted
+          headers:
+            X-Correlation-Id:
+              schema:
+                type: string
+
+  /webhooks/video-kyc:
+    post:
+      summary: Video KYC Callback
+      responses:
+        "200":
+          description: Callback Received
+
+  /webhooks/aml:
+    post:
+      summary: AML Callback
+      responses:
+        "200":
+          description: Callback Received
+
+  /webhooks/digilocker:
+    post:
+      summary: Digilocker Callback
+      responses:
+        "200":
+          description: Callback Received

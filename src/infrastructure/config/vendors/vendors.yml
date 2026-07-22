@@ -1,7 +1,5 @@
 vendors:
-
   digilocker:
-
     enabled: true
 
     baseUrl: "https://mock.digilocker.gov.in"
@@ -15,7 +13,6 @@ vendors:
     clientSecret: "demo-secret"
 
   ckyc:
-
     enabled: true
 
     baseUrl: "https://mock.ckyc.in"
@@ -25,7 +22,6 @@ vendors:
     retryAttempts: 2
 
   aml:
-
     enabled: true
 
     baseUrl: "https://mock.aml.com"
@@ -37,7 +33,6 @@ vendors:
     apiKey: "aml-api-key"
 
   video:
-
     enabled: true
 
     baseUrl: "https://mock.video.com"

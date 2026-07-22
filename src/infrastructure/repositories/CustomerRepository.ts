@@ -13,4 +13,3 @@ export class CustomerRepository {
     return (prisma as any).customer.update({ where: { id }, data });
   }
 }
-

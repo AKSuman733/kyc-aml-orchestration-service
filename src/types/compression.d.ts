@@ -6,4 +6,3 @@ declare module "compression" {
   const compression: (...args: any[]) => RequestHandler;
   export default compression;
 }
-

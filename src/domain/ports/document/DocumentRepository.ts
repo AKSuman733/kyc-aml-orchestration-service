@@ -1,5 +1,4 @@
 export interface DocumentRepository {
-
   save(record: DocumentRecord): Promise<void>;
 
   find(id: string): Promise<DocumentRecord>;
@@ -7,11 +6,9 @@ export interface DocumentRepository {
   findMetadata(id: string): Promise<DocumentMetadataRecord>;
 
   deactivate(id: string): Promise<void>;
-
 }
 
 export interface DocumentRecord {
-
   id: string;
 
   customerId: string;
@@ -27,11 +24,9 @@ export interface DocumentRecord {
   wrappedDek: Buffer;
 
   active: boolean;
-
 }
 
 export interface DocumentMetadataRecord {
-
   id: string;
 
   customerId: string;
@@ -43,6 +38,4 @@ export interface DocumentMetadataRecord {
   uploadedBy: string;
 
   active: boolean;
-
 }
-

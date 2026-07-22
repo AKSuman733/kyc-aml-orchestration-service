@@ -38,7 +38,7 @@ describe("DocumentStorageService", () => {
       encryption,
       repository as DocumentRepository,
       auditRepository as AuditEventRepository,
-      access
+      access,
     );
 
     const request = {
@@ -51,7 +51,8 @@ describe("DocumentStorageService", () => {
     const id = await service.uploadDocument(request as any);
 
     expect(repository.save).toHaveBeenCalledTimes(1);
-    const savedRecord = (repository.save as jest.Mock).mock.calls[0][0] as DocumentRecord;
+    const savedRecord = (repository.save as jest.Mock).mock
+      .calls[0][0] as DocumentRecord;
     expect(savedRecord.id).toBe(id);
     expect(savedRecord.ciphertext.length).toBeGreaterThan(0);
 
@@ -59,7 +60,7 @@ describe("DocumentStorageService", () => {
     expect(auditRepository.save).toHaveBeenCalledWith(
       expect.objectContaining({
         eventType: "DOCUMENT_UPLOAD",
-      })
+      }),
     );
   });
 
@@ -76,11 +77,11 @@ describe("DocumentStorageService", () => {
       encryption,
       repository as DocumentRepository,
       auditRepository as AuditEventRepository,
-      access
+      access,
     );
 
     await expect(
-      service.deactivateDocument("doc-1", customerActor())
+      service.deactivateDocument("doc-1", customerActor()),
     ).rejects.toThrow("403");
 
     // Ensure authorization fails before any audit write
@@ -108,7 +109,7 @@ describe("DocumentStorageService", () => {
       encryption,
       repository as DocumentRepository,
       auditRepository as AuditEventRepository,
-      access
+      access,
     );
 
     await service.getDocumentMetadata("doc-1", adminActor());
@@ -117,8 +118,7 @@ describe("DocumentStorageService", () => {
     expect(auditRepository.save).toHaveBeenCalledWith(
       expect.objectContaining({
         eventType: "DOCUMENT_METADATA",
-      })
+      }),
     );
   });
 });
-

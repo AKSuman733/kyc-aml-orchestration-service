@@ -1,26 +1,34 @@
 import { WorkflowTimerRepository } from "../../../src/infrastructure/repositories/WorkflowTimerRepository";
 import prisma from "../../../src/infrastructure/database/prisma";
 jest.mock("../../../src/infrastructure/database/prisma", () => ({
-    __esModule: true,
-    default: {
-        workflowTimer: {
-            create: jest.fn(),
-            findMany: jest.fn(),
-        },
+  __esModule: true,
+  default: {
+    workflowTimer: {
+      create: jest.fn(),
+      findMany: jest.fn(),
     },
+  },
 }));
 describe("WorkflowTimerRepository", () => {
-    const repo = new WorkflowTimerRepository();
-    it("save timer", async () => {
-        const mockResult = { id: "t1" };
-        prisma.workflowTimer.create.mockResolvedValue(mockResult);
-        await expect(repo.save({ workflowId: "w1", timerType: "RETRY", executeAt: new Date(), status: "PENDING", payload: {} })).resolves.toBe(mockResult);
-        expect(prisma.workflowTimer.create).toHaveBeenCalled();
-    });
-    it("find expired timers", async () => {
-        const mockResult = [{ id: "t1" }];
-        prisma.workflowTimer.findMany.mockResolvedValue(mockResult);
-        await expect(repo.expired()).resolves.toBe(mockResult);
-        expect(prisma.workflowTimer.findMany).toHaveBeenCalled();
-    });
+  const repo = new WorkflowTimerRepository();
+  it("save timer", async () => {
+    const mockResult = { id: "t1" };
+    prisma.workflowTimer.create.mockResolvedValue(mockResult);
+    await expect(
+      repo.save({
+        workflowId: "w1",
+        timerType: "RETRY",
+        executeAt: new Date(),
+        status: "PENDING",
+        payload: {},
+      }),
+    ).resolves.toBe(mockResult);
+    expect(prisma.workflowTimer.create).toHaveBeenCalled();
+  });
+  it("find expired timers", async () => {
+    const mockResult = [{ id: "t1" }];
+    prisma.workflowTimer.findMany.mockResolvedValue(mockResult);
+    await expect(repo.expired()).resolves.toBe(mockResult);
+    expect(prisma.workflowTimer.findMany).toHaveBeenCalled();
+  });
 });

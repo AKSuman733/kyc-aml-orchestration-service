@@ -16,7 +16,9 @@ export class AmlErrorMapper extends VendorErrorMapper {
   };
 
   map(code: string) {
-    return (this.table as Record<string, ErrorCategory>)[code] ?? ErrorCategory.PERMANENT;
+    return (
+      (this.table as Record<string, ErrorCategory>)[code] ??
+      ErrorCategory.PERMANENT
+    );
   }
-
 }

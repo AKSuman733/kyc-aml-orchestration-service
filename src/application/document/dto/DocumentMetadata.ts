@@ -1,5 +1,4 @@
 export interface DocumentMetadata {
-
   id: string;
 
   customerId: string;
@@ -11,6 +10,4 @@ export interface DocumentMetadata {
   uploadedBy: string;
 
   active: boolean;
-
 }
-

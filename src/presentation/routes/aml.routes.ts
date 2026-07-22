@@ -9,4 +9,3 @@ const controller = new AmlController();
 router.post("/screen", correlationId, controller.screen.bind(controller));
 
 export { router as amlRouter };
-

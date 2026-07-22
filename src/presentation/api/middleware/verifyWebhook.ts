@@ -27,4 +27,3 @@ export function verifyWebhook(req: Request, res: Response, next: NextFunction) {
 
   next();
 }
-

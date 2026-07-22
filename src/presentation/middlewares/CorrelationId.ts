@@ -5,4 +5,3 @@ export function correlationId(req: any, res: any, next: any) {
   res.setHeader("x-correlation-id", req.correlationId);
   next();
 }
-

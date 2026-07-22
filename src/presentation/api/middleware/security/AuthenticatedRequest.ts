@@ -6,4 +6,3 @@ export interface AuthenticatedRequest extends Request {
   user: AuthenticatedUser;
   correlationId: string;
 }
-

@@ -5,4 +5,3 @@ export async function createCustomer(_customerId: string) {
   // Kept for compatibility with the integration-test plan.
   return { id: _customerId };
 }
-

@@ -5,4 +5,3 @@ export class NotFoundError extends AppError {
     super(404, `${resource} not found`);
   }
 }
-

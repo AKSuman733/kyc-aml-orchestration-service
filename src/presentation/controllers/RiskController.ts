@@ -13,7 +13,6 @@ export class RiskController {
     this.handler = new RiskRecalculationHandler(riskService);
   }
 
-
   async recalculate(req: Request, res: Response, next: NextFunction) {
     try {
       const workflowId = req.body.workflowId as string;
@@ -31,5 +30,3 @@ export class RiskController {
     }
   }
 }
-
-

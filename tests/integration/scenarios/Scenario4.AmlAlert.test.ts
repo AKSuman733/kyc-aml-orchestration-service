@@ -12,4 +12,3 @@ describe("Scenario 4 - AML", () => {
     expect(result.body?.success).toBe(true);
   });
 });
-

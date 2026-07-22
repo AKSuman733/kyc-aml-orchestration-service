@@ -1,7 +1,6 @@
 import { Actor } from "./Actor";
 
 export interface UploadDocumentRequest {
-
   customerId: string;
 
   documentType: string;
@@ -9,6 +8,4 @@ export interface UploadDocumentRequest {
   file: Buffer;
 
   actor: Actor;
-
 }
-

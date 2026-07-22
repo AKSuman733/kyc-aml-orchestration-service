@@ -7,4 +7,3 @@ export function validate<T>(schema: ZodSchema<T>) {
     next();
   };
 }
-

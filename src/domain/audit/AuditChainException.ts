@@ -3,4 +3,3 @@ export class AuditChainException extends Error {
     super(message);
   }
 }
-

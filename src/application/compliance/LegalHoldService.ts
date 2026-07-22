@@ -5,14 +5,12 @@ import type { ComplianceRepository } from "../../domain/ports/compliance/Complia
 import type { InvestigationRepository } from "../../domain/ports/compliance/InvestigationRepository";
 import type { LoanRepository } from "../../domain/ports/compliance/LoanRepository";
 
-
-
 export class LegalHoldService {
   constructor(
     private readonly loanRepository: LoanRepository,
     private readonly investigationRepository: InvestigationRepository,
     private readonly complianceRepository: ComplianceRepository,
-    private readonly engine: LegalHoldEvaluationEngine
+    private readonly engine: LegalHoldEvaluationEngine,
   ) {}
 
   async evaluate(customerId: string): Promise<HoldDecision> {
@@ -33,6 +31,3 @@ export class LegalHoldService {
     return this.engine.evaluate(holds);
   }
 }
-
-
-

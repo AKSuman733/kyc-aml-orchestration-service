@@ -9,14 +9,16 @@ describe("Scenario 2 - Full KYC", () => {
 
     expect([200, 201]).toContain(verification.status);
 
-    const verificationId =
-      (verification.body?.data?.verificationId ?? verification.body?.data?.id ??
-        "").toString();
+    const verificationId = (
+      verification.body?.data?.verificationId ??
+      verification.body?.data?.id ??
+      ""
+    ).toString();
 
-    const workflow = await request(app)
-      .get(`/api/v1/workflows/${verificationId || "verification-1"}`);
+    const workflow = await request(app).get(
+      `/api/v1/workflows/${verificationId || "verification-1"}`,
+    );
 
     expect(workflow.status).toBe(200);
   });
 });
-

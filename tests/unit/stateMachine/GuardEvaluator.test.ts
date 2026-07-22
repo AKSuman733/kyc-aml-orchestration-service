@@ -13,9 +13,9 @@ describe("GuardEvaluator", () => {
   test("APPROVE throws when amlPassed is missing", () => {
     const guard = new GuardEvaluator();
 
-    expect(() =>
-      guard.validate(VerificationEvent.APPROVE, {}),
-    ).toThrow("AML Pending");
+    expect(() => guard.validate(VerificationEvent.APPROVE, {})).toThrow(
+      "AML Pending",
+    );
   });
 
   test("APPROVE throws when amlPassed is false", () => {
@@ -54,4 +54,3 @@ describe("GuardEvaluator", () => {
     ).toThrow("Documents Missing");
   });
 });
-

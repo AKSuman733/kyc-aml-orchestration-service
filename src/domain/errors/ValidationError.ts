@@ -5,4 +5,3 @@ export class ValidationError extends AppError {
     super(400, message);
   }
 }
-

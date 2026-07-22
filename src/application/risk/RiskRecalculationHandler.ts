@@ -9,4 +9,3 @@ export class RiskRecalculationHandler {
     return this.riskService.recalculate(workflowId, factors);
   }
 }
-

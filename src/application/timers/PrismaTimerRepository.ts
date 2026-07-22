@@ -46,4 +46,3 @@ export class PrismaTimerRepository implements TimerRepository {
     });
   }
 }
-

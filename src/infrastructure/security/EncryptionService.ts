@@ -5,128 +5,81 @@ import { EncryptionResult } from "./types/EncryptionResult";
 import { LocalKms } from "./LocalKms";
 
 export class EncryptionService {
+  constructor(private readonly kms: LocalKms) {}
 
-    constructor(
+  generateDek(): Buffer {
+    return crypto.randomBytes(32);
+  }
 
-        private readonly kms: LocalKms
+  encrypt(
+    data: Buffer,
 
-    ) {}
+    dek: Buffer,
+  ): EncryptionResult {
+    const iv = crypto.randomBytes(12);
 
-    generateDek(): Buffer {
+    const cipher = crypto.createCipheriv(
+      "aes-256-gcm",
 
-        return crypto.randomBytes(32);
+      dek,
 
-    }
+      iv,
+    );
 
-    encrypt(
+    const ciphertext = Buffer.concat([cipher.update(data), cipher.final()]);
 
-        data: Buffer,
+    return {
+      ciphertext,
 
-        dek: Buffer
+      iv,
 
-    ): EncryptionResult {
+      authTag: cipher.getAuthTag(),
+    };
+  }
 
-        const iv = crypto.randomBytes(12);
+  decrypt(
+    ciphertext: Buffer,
 
-        const cipher = crypto.createCipheriv(
+    dek: Buffer,
 
-            "aes-256-gcm",
+    iv: Buffer,
 
-            dek,
+    authTag: Buffer,
+  ): Buffer {
+    const decipher = crypto.createDecipheriv(
+      "aes-256-gcm",
 
-            iv
+      dek,
 
-        );
+      iv,
+    );
 
-        const ciphertext = Buffer.concat([
+    decipher.setAuthTag(authTag);
 
-            cipher.update(data),
+    return Buffer.concat([decipher.update(ciphertext), decipher.final()]);
+  }
 
-            cipher.final()
+  wrapDek(
+    dek: Buffer,
 
-        ]);
+    version: number,
+  ) {
+    return this.kms.wrapDek(
+      dek,
 
-        return {
+      version,
+    );
+  }
 
-            ciphertext,
+  unwrapDek(
+    encryptedDek: Buffer,
 
-            iv,
+    version: number,
+  ) {
+    return this.kms.unwrapDek(
+      encryptedDek,
 
-            authTag: cipher.getAuthTag()
-
-        };
-
-    }
-
-    decrypt(
-
-        ciphertext: Buffer,
-
-        dek: Buffer,
-
-        iv: Buffer,
-
-        authTag: Buffer
-
-    ): Buffer {
-
-        const decipher = crypto.createDecipheriv(
-
-            "aes-256-gcm",
-
-            dek,
-
-            iv
-
-        );
-
-        decipher.setAuthTag(authTag);
-
-        return Buffer.concat([
-
-            decipher.update(ciphertext),
-
-            decipher.final()
-
-        ]);
-
-    }
-
-    wrapDek(
-
-        dek: Buffer,
-
-        version: number
-
-    ) {
-
-        return this.kms.wrapDek(
-
-            dek,
-
-            version
-
-        );
-
-    }
-
-    unwrapDek(
-
-        encryptedDek: Buffer,
-
-        version: number
-
-    ) {
-
-        return this.kms.unwrapDek(
-
-            encryptedDek,
-
-            version
-
-        );
-
-    }
-
+      version,
+    );
+  }
 }
-

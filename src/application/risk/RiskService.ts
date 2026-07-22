@@ -6,10 +6,13 @@ import { WorkflowRepository } from "../../infrastructure/repositories/WorkflowRe
 export class RiskService {
   constructor(
     private readonly engine = new RiskScoringEngine(),
-    private readonly workflowRepository: WorkflowRepository
+    private readonly workflowRepository: WorkflowRepository,
   ) {}
 
-  async recalculate(workflowId: string, factors: RiskFactor): Promise<RiskScore> {
+  async recalculate(
+    workflowId: string,
+    factors: RiskFactor,
+  ): Promise<RiskScore> {
     const result = this.engine.calculate(factors);
 
     if (result.score >= 60) {
@@ -19,4 +22,3 @@ export class RiskService {
     return result;
   }
 }
-

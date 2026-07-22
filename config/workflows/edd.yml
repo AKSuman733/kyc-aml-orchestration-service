@@ -1,11 +1,9 @@
 workflow:
-
   tier: EDD
 
   timeout: 96h
 
   requiredDocuments:
-
     - AADHAAR
 
     - PAN
@@ -15,7 +13,6 @@ workflow:
     - INCOME_PROOF
 
   steps:
-
     - id: DIGILOCKER
 
       vendor: DIGILOCKER

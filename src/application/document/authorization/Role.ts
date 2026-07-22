@@ -1,5 +1,4 @@
 export enum Role {
-
   CUSTOMER = "CUSTOMER",
 
   AGENT = "AGENT",
@@ -7,6 +6,4 @@ export enum Role {
   ADMIN = "ADMIN",
 
   AUDITOR = "AUDITOR",
-
 }
-

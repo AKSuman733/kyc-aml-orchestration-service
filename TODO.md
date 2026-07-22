@@ -1,30 +1,21 @@
-# TODO
+# Finalization TODO
 
-## Compliance: Data Erasure (Erase Request / Legal Hold)
+## Phase 1: Create Missing Files
+- [x] Create `Dockerfile` (multi-stage Node.js Docker build)
+- [x] Create `.env.example` with all required env vars
+- [x] Create `docs/security/security-review.md` with security architecture documentation
 
-- [ ] Create domain files:
-  - [ ] src/domain/compliance/ErasureRequest.ts
-  - [ ] src/domain/compliance/LegalHold.ts
-  - [ ] src/domain/compliance/ErasureResult.ts
+## Phase 2: Fix Project Structure
+- [x] Create `config/vendors/vendors.yml` referencing infrastructure config
+- [x] Create `src/shared/index.ts` with shared utilities
+- [x] Update `README.md` with comprehensive documentation
 
-- [ ] Create application files:
-  - [ ] src/application/compliance/DataErasureService.ts
-  - [ ] src/application/compliance/LegalHoldService.ts
-  - [ ] src/application/compliance/ErasureScheduler.ts
-  - [ ] src/domain/ports/compliance/CustomerErasureRepository.ts (repository abstraction)
+## Phase 3: Build & Test
+- [ ] Run `npm install` to ensure dependencies
+- [ ] Run `npm run build` to verify TypeScript compilation
+- [ ] Run `npm test` (unit tests) to verify tests pass
+- [ ] Fix any build/test failures
 
-- [ ] Create presentation files:
-  - [ ] src/presentation/controllers/DataComplianceController.ts
-  - [ ] src/presentation/routes/compliance.routes.ts
-
-- [x] Wire router into API app (src/presentation/api/app.ts)
-
-
-- [x] Add unit tests:
-  - [x] tests/unit/compliance/DataErasureService.test.ts
-  - [x] tests/unit/compliance/DataComplianceController.test.ts
-
-- [x] Run tests: npm test
-
-
-
+## Phase 4: Finalize
+- [ ] Commit all changes
+- [ ] Verify `git status` shows clean working tree

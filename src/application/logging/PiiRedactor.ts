@@ -15,4 +15,3 @@ export class PiiRedactor {
     return clone;
   }
 }
-

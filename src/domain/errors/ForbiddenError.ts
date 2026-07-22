@@ -5,4 +5,3 @@ export class ForbiddenError extends AppError {
     super(403, "Forbidden");
   }
 }
-

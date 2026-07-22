@@ -7,4 +7,3 @@ export interface TimerRepository {
 
   markCompleted(id: string): Promise<void>;
 }
-

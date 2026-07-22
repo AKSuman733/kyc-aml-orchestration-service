@@ -5,4 +5,3 @@ export interface DomainEvent {
   occurredAt: Date;
   payload: Record<string, unknown>;
 }
-

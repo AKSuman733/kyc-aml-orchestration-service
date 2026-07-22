@@ -3,7 +3,7 @@ import { VendorErrorMapper } from "../common/VendorErrorMapper";
 import { ErrorCategory } from "../common/ErrorCategory";
 
 export class VideoErrorMapper extends VendorErrorMapper {
-  private readonly mapTable = {
+  private readonly mapTable: Record<string, ErrorCategory> = {
     VK001: ErrorCategory.AUTHENTICATION,
 
     VK002: ErrorCategory.TRANSIENT,

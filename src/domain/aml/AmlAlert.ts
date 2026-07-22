@@ -7,4 +7,3 @@ export interface AmlAlert {
 
   justification?: string;
 }
-

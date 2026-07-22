@@ -4,4 +4,3 @@ export interface ErasureRequest {
   reason: string;
   requestDate: Date;
 }
-

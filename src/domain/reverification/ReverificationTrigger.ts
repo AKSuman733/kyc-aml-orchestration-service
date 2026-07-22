@@ -9,4 +9,3 @@ export enum ReverificationTrigger {
 
   PERIODIC_REVIEW = "PERIODIC_REVIEW",
 }
-

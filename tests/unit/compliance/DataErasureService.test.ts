@@ -6,7 +6,6 @@ describe("DataErasureService", () => {
     schedule: jest.fn(),
   };
 
-
   const repository = {
     erase: jest.fn(),
     anonymiseCustomer: jest.fn(),
@@ -15,7 +14,6 @@ describe("DataErasureService", () => {
   const holdService = {
     evaluate: jest.fn(),
   };
-
 
   beforeEach(() => {
     jest.clearAllMocks();
@@ -29,8 +27,11 @@ describe("DataErasureService", () => {
       reason: "No legal hold.",
     });
 
-
-    const service = new DataErasureService(holdService as any, repository as any, scheduler as any);
+    const service = new DataErasureService(
+      holdService as any,
+      repository as any,
+      scheduler as any,
+    );
 
     const result = await service.erase({
       customerId: "c1",
@@ -51,8 +52,11 @@ describe("DataErasureService", () => {
       reason: "PMLA retention period active.",
     });
 
-
-    const service = new DataErasureService(holdService as any, repository as any, scheduler as any);
+    const service = new DataErasureService(
+      holdService as any,
+      repository as any,
+      scheduler as any,
+    );
 
     const result = await service.erase({
       customerId: "c1",
@@ -70,7 +74,11 @@ describe("DataErasureService", () => {
   it("should SCHEDULED for INVESTIGATION", async () => {
     holdService.evaluate.mockResolvedValue(LegalHold.INVESTIGATION);
 
-    const service = new DataErasureService(holdService as any, repository as any, scheduler as any);
+    const service = new DataErasureService(
+      holdService as any,
+      repository as any,
+      scheduler as any,
+    );
 
     const result = await service.erase({
       customerId: "c1",
@@ -86,7 +94,11 @@ describe("DataErasureService", () => {
   it("should SCHEDULED for ACTIVE_LOAN", async () => {
     holdService.evaluate.mockResolvedValue(LegalHold.ACTIVE_LOAN);
 
-    const service = new DataErasureService(holdService as any, repository as any, scheduler as any);
+    const service = new DataErasureService(
+      holdService as any,
+      repository as any,
+      scheduler as any,
+    );
 
     const result = await service.erase({
       customerId: "c1",
@@ -99,4 +111,3 @@ describe("DataErasureService", () => {
     expect(scheduler.schedule).toHaveBeenCalledWith("c1");
   });
 });
-

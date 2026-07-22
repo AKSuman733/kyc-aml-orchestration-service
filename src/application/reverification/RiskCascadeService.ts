@@ -27,4 +27,3 @@ export class RiskCascadeService {
     return this.riskService.recalculate(workflow.id, factors);
   }
 }
-

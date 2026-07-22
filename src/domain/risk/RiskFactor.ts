@@ -5,4 +5,3 @@ export interface RiskFactor {
   pepStatus: number;
   amlResults: number;
 }
-

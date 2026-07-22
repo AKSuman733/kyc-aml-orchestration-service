@@ -10,7 +10,7 @@ export class DataErasureService {
   constructor(
     private holdService: LegalHoldService,
     private repository: CustomerErasureRepository,
-    private scheduler: ErasureScheduler
+    private scheduler: ErasureScheduler,
   ) {}
 
   async erase(request: ErasureRequest): Promise<ErasureResult> {
@@ -34,7 +34,6 @@ export class DataErasureService {
       };
     }
 
-
     await this.scheduler.schedule(request.customerId);
     return {
       status: "SCHEDULED",
@@ -43,4 +42,3 @@ export class DataErasureService {
     };
   }
 }
-

@@ -20,4 +20,3 @@ export class HashGenerator {
       .digest("hex");
   }
 }
-

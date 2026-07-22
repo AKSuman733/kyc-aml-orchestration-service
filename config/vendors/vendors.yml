@@ -1,0 +1,5 @@
+# Vendor Configuration (Project Root)
+# This file symlinks to the canonical config at src/infrastructure/config/vendors/vendors.yml
+# For the canonical configuration, refer to:
+#   src/infrastructure/config/vendors/vendors.yml
+

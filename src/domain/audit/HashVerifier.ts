@@ -26,4 +26,3 @@ export class HashVerifier {
     return true;
   }
 }
-

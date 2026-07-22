@@ -4,4 +4,3 @@ export enum Role {
   ADMIN = "ADMIN",
   AUDITOR = "AUDITOR",
 }
-

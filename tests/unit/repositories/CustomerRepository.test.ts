@@ -19,7 +19,14 @@ describe("CustomerRepository", () => {
     const mockResult = { id: "c1" };
     (prisma as any).customer.create.mockResolvedValue(mockResult);
 
-    await expect(repo.save({ firstName: "A", lastName: "B", email: "a@b.com", phone: "1" })).resolves.toBe(mockResult);
+    await expect(
+      repo.save({
+        firstName: "A",
+        lastName: "B",
+        email: "a@b.com",
+        phone: "1",
+      }),
+    ).resolves.toBe(mockResult);
     expect((prisma as any).customer.create).toHaveBeenCalled();
   });
 
@@ -39,4 +46,3 @@ describe("CustomerRepository", () => {
     expect((prisma as any).customer.update).toHaveBeenCalled();
   });
 });
-

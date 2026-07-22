@@ -22,7 +22,9 @@ describe("RiskService", () => {
     const result = await service.recalculate(workflowId, highRiskFactors);
 
     expect(result.level).toBe("HIGH");
-    expect(repository.updateState).toHaveBeenCalledWith(workflowId, "EDD_REQUIRED");
+    expect(repository.updateState).toHaveBeenCalledWith(
+      workflowId,
+      "EDD_REQUIRED",
+    );
   });
 });
-

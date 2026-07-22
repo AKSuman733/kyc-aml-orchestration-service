@@ -18,7 +18,15 @@ describe("AuditEventRepository", () => {
     const mockResult = { id: "a1" };
     (prisma as any).auditEvent.create.mockResolvedValue(mockResult);
 
-    await expect(repo.save({ customerId: "c1", eventType: "E", actorId: "x", currentHash: "h", payload: {} } as any)).resolves.toBe(mockResult);
+    await expect(
+      repo.save({
+        customerId: "c1",
+        eventType: "E",
+        actorId: "x",
+        currentHash: "h",
+        payload: {},
+      } as any),
+    ).resolves.toBe(mockResult);
     expect((prisma as any).auditEvent.create).toHaveBeenCalled();
   });
 
@@ -30,4 +38,3 @@ describe("AuditEventRepository", () => {
     expect((prisma as any).auditEvent.findMany).toHaveBeenCalled();
   });
 });
-

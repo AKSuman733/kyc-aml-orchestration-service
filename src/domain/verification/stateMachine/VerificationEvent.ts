@@ -1,5 +1,4 @@
 export enum VerificationEvent {
-
   START,
 
   DOCUMENT_UPLOADED,
@@ -16,7 +15,5 @@ export enum VerificationEvent {
 
   EXPIRE,
 
-  CANCEL
-
+  CANCEL,
 }
-

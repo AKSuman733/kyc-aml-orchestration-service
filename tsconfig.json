@@ -4,23 +4,14 @@
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
     "rootDir": ".",
-
     "outDir": "./dist",
-
     "strict": true,
-
     "esModuleInterop": true,
-
     "forceConsistentCasingInFileNames": true,
-
     "skipLibCheck": true,
-
     "resolveJsonModule": true,
-
-    "moduleResolution": "Node",
-
+    "isolatedModules": true,
     "types": ["node", "jest"]
   },
-
   "include": ["src", "tests"]
 }

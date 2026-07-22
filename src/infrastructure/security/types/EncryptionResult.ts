@@ -1,10 +1,7 @@
 export interface EncryptionResult {
+  ciphertext: Buffer;
 
-    ciphertext: Buffer;
+  iv: Buffer;
 
-    iv: Buffer;
-
-    authTag: Buffer;
-
+  authTag: Buffer;
 }
-

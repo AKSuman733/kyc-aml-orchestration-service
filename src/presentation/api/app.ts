@@ -10,7 +10,6 @@ import { complianceRouter } from "../routes/compliance.routes";
 import { requestLogger } from "./middleware/requestLogger";
 import { errorHandler } from "./middleware/errorHandler";
 
-
 const apiApp = express();
 
 apiApp.use(express.json());
@@ -25,6 +24,5 @@ apiApp.use("/api/v1/risk", riskRouter);
 apiApp.use("/api/v1/compliance", complianceRouter);
 
 apiApp.use(errorHandler);
-
 
 export default apiApp;

@@ -7,14 +7,9 @@ const config: Config = {
   transform: {
     "^.+\\.[tj]sx?$": ["ts-jest", { useESM: true }],
   },
-  globals: {
-    "ts-jest": {
-      useESM: true,
-      tsconfig: "tsconfig.json",
-    },
-  },
-
-  collectCoverage: true,
+  testPathIgnorePatterns: ["/node_modules/", "/dist/"],
+  // Disabled by default to avoid CI failures when running partial suites.
+  collectCoverage: false,
 
   collectCoverageFrom: [
     "src/domain/**/*.ts",
@@ -38,4 +33,3 @@ const config: Config = {
 };
 
 export default config;
-

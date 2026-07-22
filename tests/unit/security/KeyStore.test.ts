@@ -10,4 +10,3 @@ describe("KeyStore", () => {
     expect(k1.equals(k2)).toBe(false);
   });
 });
-

@@ -6,7 +6,7 @@ export class Logger {
         message,
         timestamp: new Date().toISOString(),
         ...(metadata ?? {}),
-      })
+      }),
     );
   }
 
@@ -17,9 +17,7 @@ export class Logger {
         message,
         timestamp: new Date().toISOString(),
         ...(metadata ?? {}),
-      })
+      }),
     );
   }
 }
-
-

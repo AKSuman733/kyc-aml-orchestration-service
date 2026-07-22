@@ -25,4 +25,3 @@ export class ReverificationService {
     return workflow;
   }
 }
-

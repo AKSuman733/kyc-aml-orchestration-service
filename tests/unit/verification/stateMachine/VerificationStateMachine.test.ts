@@ -147,17 +147,38 @@ describe("VerificationStateMachine - transitions/guards/side-effects", () => {
   );
 
   test("invalid transitions throw StateMachineException", async () => {
-    const invalidPairs: Array<{ current: VerificationState; event: VerificationEvent }> = [
+    const invalidPairs: Array<{
+      current: VerificationState;
+      event: VerificationEvent;
+    }> = [
       { current: VerificationState.APPROVED, event: VerificationEvent.START },
       { current: VerificationState.REJECTED, event: VerificationEvent.APPROVE },
-      { current: VerificationState.EXPIRED, event: VerificationEvent.DOCUMENT_UPLOADED },
-      { current: VerificationState.CANCELLED, event: VerificationEvent.APPROVE },
-      { current: VerificationState.DOCUMENTS_PENDING, event: VerificationEvent.APPROVE },
-      { current: VerificationState.VIDEO_PENDING, event: VerificationEvent.DOCUMENT_UPLOADED },
-      { current: VerificationState.AML_PENDING, event: VerificationEvent.START },
+      {
+        current: VerificationState.EXPIRED,
+        event: VerificationEvent.DOCUMENT_UPLOADED,
+      },
+      {
+        current: VerificationState.CANCELLED,
+        event: VerificationEvent.APPROVE,
+      },
+      {
+        current: VerificationState.DOCUMENTS_PENDING,
+        event: VerificationEvent.APPROVE,
+      },
+      {
+        current: VerificationState.VIDEO_PENDING,
+        event: VerificationEvent.DOCUMENT_UPLOADED,
+      },
+      {
+        current: VerificationState.AML_PENDING,
+        event: VerificationEvent.START,
+      },
       { current: VerificationState.CREATED, event: VerificationEvent.APPROVE },
       { current: VerificationState.EXPIRED, event: VerificationEvent.REJECT },
-      { current: VerificationState.VERIFICATION_IN_PROGRESS, event: VerificationEvent.DOCUMENT_UPLOADED },
+      {
+        current: VerificationState.VERIFICATION_IN_PROGRESS,
+        event: VerificationEvent.DOCUMENT_UPLOADED,
+      },
     ];
 
     await Promise.all(
@@ -197,19 +218,19 @@ describe("VerificationStateMachine - transitions/guards/side-effects", () => {
   });
 
   test("side-effect executor is called when sideEffect param is provided", async () => {
-    const executeSpy = jest
-      .spyOn(
-        // eslint-disable-next-line @typescript-eslint/no-var-requires
-        require("../../../../src/domain/verification/stateMachine/sideEffects/SideEffectExecutor"),
-        "SideEffectExecutor",
-      ) as unknown as jest.SpyInstance;
+    const executeSpy = jest.spyOn(
+      // eslint-disable-next-line @typescript-eslint/no-var-requires
+      require("../../../../src/domain/verification/stateMachine/sideEffects/SideEffectExecutor"),
+      "SideEffectExecutor",
+    ) as unknown as jest.SpyInstance;
 
     // The above import/spy pattern is brittle across TS transpilation; instead, spy on prototype directly.
     executeSpy.mockRestore();
 
-    const { SideEffectExecutor } = require("../../../../src/domain/verification/stateMachine/sideEffects/SideEffectExecutor") as {
-      SideEffectExecutor: any;
-    };
+    const { SideEffectExecutor } =
+      require("../../../../src/domain/verification/stateMachine/sideEffects/SideEffectExecutor") as {
+        SideEffectExecutor: any;
+      };
 
     const protoSpy = jest
       .spyOn(SideEffectExecutor.prototype, "execute")
@@ -230,9 +251,10 @@ describe("VerificationStateMachine - transitions/guards/side-effects", () => {
   });
 
   test("event publisher is called with correct payload (eventId/type/aggregateId/payload/occurredAt)", async () => {
-    const { EventPublisher } = require("../../../../src/domain/verification/stateMachine/events/EventPublisher") as {
-      EventPublisher: any;
-    };
+    const { EventPublisher } =
+      require("../../../../src/domain/verification/stateMachine/events/EventPublisher") as {
+        EventPublisher: any;
+      };
 
     const publishSpy = jest
       .spyOn(EventPublisher.prototype, "publish")
@@ -258,5 +280,3 @@ describe("VerificationStateMachine - transitions/guards/side-effects", () => {
     expect(publishedArg.occurredAt instanceof Date).toBe(true);
   });
 });
-
-

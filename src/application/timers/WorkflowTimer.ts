@@ -13,4 +13,3 @@ export interface WorkflowTimer {
 
   status: "PENDING" | "COMPLETED";
 }
-

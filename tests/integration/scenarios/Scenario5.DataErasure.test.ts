@@ -18,4 +18,3 @@ describe("Scenario 5 - Data Erasure", () => {
     expect([200, 401, 403]).toContain(res.status);
   });
 });
-

@@ -49,4 +49,3 @@ describe("DocumentRepository", () => {
     expect((prisma as any).document.update).toHaveBeenCalled();
   });
 });
-

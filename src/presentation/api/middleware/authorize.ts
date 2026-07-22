@@ -16,4 +16,3 @@ export function authorize(...roles: Role[]) {
     next();
   };
 }
-

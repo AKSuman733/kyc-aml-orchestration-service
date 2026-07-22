@@ -18,7 +18,15 @@ describe("WorkflowTimerRepository", () => {
     const mockResult = { id: "t1" };
     (prisma as any).workflowTimer.create.mockResolvedValue(mockResult);
 
-    await expect(repo.save({ workflowId: "w1", timerType: "RETRY", executeAt: new Date(), status: "PENDING", payload: {} } as any)).resolves.toBe(mockResult);
+    await expect(
+      repo.save({
+        workflowId: "w1",
+        timerType: "RETRY",
+        executeAt: new Date(),
+        status: "PENDING",
+        payload: {},
+      } as any),
+    ).resolves.toBe(mockResult);
     expect((prisma as any).workflowTimer.create).toHaveBeenCalled();
   });
 
@@ -30,4 +38,3 @@ describe("WorkflowTimerRepository", () => {
     expect((prisma as any).workflowTimer.findMany).toHaveBeenCalled();
   });
 });
-

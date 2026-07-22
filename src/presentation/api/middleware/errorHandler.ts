@@ -5,7 +5,12 @@ import { Logger } from "../../../application/logging/Logger";
 
 const logger = new Logger();
 
-export function errorHandler(err: any, req: Request, res: Response, next: NextFunction) {
+export function errorHandler(
+  err: any,
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) {
   const correlationId = (req as any).correlationId;
 
   logger.error(err?.message ?? "Unknown error", {
@@ -26,4 +31,3 @@ export function errorHandler(err: any, req: Request, res: Response, next: NextFu
     message: "Internal Server Error",
   });
 }
-

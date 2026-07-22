@@ -4,4 +4,3 @@ export const mockDigilockerDocument = {
   documentNumber: "XXXX-YYYY",
   docType: "AADHAAR",
 };
-

@@ -51,4 +51,3 @@ describe("AnonymisationService", () => {
     expect(hs.hash("abc")).not.toBe(hs.hash("xyz"));
   });
 });
-

@@ -9,12 +9,12 @@ const router = Router();
 
 const controller = new VerificationController();
 
-router.post("/", correlationId, validate(VerificationSchema), controller.startVerification.bind(controller));
-router.get(
-  "/:id",
+router.post(
+  "/",
   correlationId,
-  controller.getVerification.bind(controller)
+  validate(VerificationSchema),
+  controller.startVerification.bind(controller),
 );
+router.get("/:id", correlationId, controller.getVerification.bind(controller));
 
 export { router as verificationRouter };
-

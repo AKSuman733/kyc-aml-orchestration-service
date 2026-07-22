@@ -9,4 +9,3 @@ const controller = new WorkflowController();
 router.get("/:id", correlationId, controller.status.bind(controller));
 
 export { router as workflowRouter };
-

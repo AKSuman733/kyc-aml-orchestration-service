@@ -17,5 +17,3 @@ describe("VerificationStateMachine (legacy wrapper)", () => {
     expect(next).toBe(VerificationState.DOCUMENTS_PENDING);
   });
 });
-
-

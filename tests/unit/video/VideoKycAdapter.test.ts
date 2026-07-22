@@ -28,7 +28,6 @@ describe("VideoKycAdapter", () => {
     expect((result.message ?? "").length).toBeGreaterThan(0);
   });
 
-
   test("should poll status", async () => {
     const result = await adapter.checkStatus("session-1");
     expect(result.success).toBe(true);
@@ -68,7 +67,6 @@ describe("VideoKycAdapter", () => {
     expect(url).toContain("/recordings/");
     expect(url).toContain("s-1");
   });
-
 
   test("should return health", async () => {
     const res = await adapter.getHealthStatus();
@@ -132,4 +130,3 @@ describe("VideoKycAdapter", () => {
     expect(completed.status).toBe("COMPLETED");
   });
 });
-

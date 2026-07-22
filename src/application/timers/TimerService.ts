@@ -24,4 +24,3 @@ export class TimerService {
     await this.repository.save(timer);
   }
 }
-

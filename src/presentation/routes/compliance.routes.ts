@@ -14,14 +14,23 @@ const router = Router();
 
 // Default wiring uses stub repository.
 // Real implementations should be provided by an infrastructure adapter.
+const stubLoanRepository = { hasActiveLoan: async () => false };
+const stubInvestigationRepository = { isUnderInvestigation: async () => false };
+const stubComplianceRepository = { hasPmlaHold: async () => false };
+const stubEngine = { evaluate: async (holds: any[]) => ({ holds, allowErasure: true }) };
+
 const service = new DataErasureService(
-  new LegalHoldService(),
+  new LegalHoldService(
+    stubLoanRepository as any,
+    stubInvestigationRepository as any,
+    stubComplianceRepository as any,
+    stubEngine as any,
+  ),
   {
     erase: async () => {},
     anonymiseCustomer: async () => {},
-
   },
-  new ErasureScheduler()
+  new ErasureScheduler(),
 );
 
 const controller = new DataComplianceController(service);
@@ -31,9 +40,7 @@ router.post(
   authenticate,
   authorize(Role.ADMIN),
   correlationId,
-  controller.erase.bind(controller)
+  controller.erase.bind(controller),
 );
 
 export { router as complianceRouter };
-
-
